@@ -9,6 +9,7 @@ require 'sinatra/cross_origin'
 # This enables the requires CORS headers to allow the browser to make the requests from the JS Example App.
 configure do
   enable :cross_origin
+  set :host_authorization, { permitted_hosts: ['stripe-terminal-backend-nyk0.onrender.com'] }
 end
 
 before do
