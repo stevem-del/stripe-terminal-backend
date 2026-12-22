@@ -14,7 +14,10 @@ end
 
 before do
   response.headers['Access-Control-Allow-Origin'] = '*'
+  next if request.path_info == '/' && request.request_method == 'GET'
+  halt 401, { error: 'Unauthorized' }.to_json unless request.env['HTTP_X_APP_SECRET'] == ENV['APP_SECRET']
 end
+
 
 options "*" do
   response.headers["Allow"] = "GET, POST, OPTIONS"
