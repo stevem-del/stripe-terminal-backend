@@ -9,6 +9,7 @@ require 'sinatra/cross_origin'
 # This enables the requires CORS headers to allow the browser to make the requests from the JS Example App.
 configure do
   enable :cross_origin
+  halt 401, { error: 'Unauthorized' }.to_json unless request.env['HTTP_X_APP_SECRET'] == ENV['APP_SECRET']
 end
 
 before do
